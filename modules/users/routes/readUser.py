@@ -5,7 +5,7 @@ from typing import List
 
 router = APIRouter()
 
-# GET all users (hanya admin)
+# GET All User hanya oleh admin
 @router.get("/", response_model=List[UserResponse])
 def read_all_users(role: str = Query(...)):
     if role != "admin":
