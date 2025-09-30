@@ -11,4 +11,4 @@ app.include_router(deleteUser.router, prefix="/users", tags=["users"])
 
 @app.get("/")
 def read_root():
-    return {"message": "Users API is running 🚀"}
+    return {"message": "Users API is running"}
