@@ -4,7 +4,6 @@ from datetime import datetime
 
 router = APIRouter()
 
-# Simulasi database sederhana (sementara list di memory)
 fake_users_db = []
 user_id_counter = 1
 
@@ -20,7 +19,7 @@ def create_user(user: UserCreate):
         "id": user_id_counter,
         "username": user.username,
         "email": user.email,
-        "password": user.password,  # production: harus di-hash
+        "password": user.password, 
         "role": user.role,
         "created_at": datetime.now(),
         "updated_at": datetime.now()
