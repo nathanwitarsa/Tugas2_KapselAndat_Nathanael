@@ -7,7 +7,7 @@ from main import app
 
 client = TestClient(app)
 
-# --- CREATE ---
+#CREATE
 def test_create_user_success():
     response = client.post("/users/", json={
         "username": "johndoe",
@@ -31,7 +31,7 @@ def test_create_user_invalid_password():
     })
     assert response.status_code == 422  # unprocessable entity (validasi gagal)
 
-# --- READ ---
+#READ
 def test_read_all_users_as_admin():
     response = client.get("/users/?role=admin")
     assert response.status_code == 200
@@ -41,7 +41,7 @@ def test_read_all_users_as_staff_forbidden():
     response = client.get("/users/?role=staff")
     assert response.status_code == 403
 
-# --- UPDATE ---
+#UPDATE
 def test_update_user_as_admin():
     response = client.put("/users/1?role=admin", json={
         "username": "johnupdated"
@@ -55,7 +55,7 @@ def test_update_user_as_staff_forbidden():
     })
     assert response.status_code == 403
 
-# --- DELETE ---
+#DELETE
 def test_delete_user_as_admin():
     response = client.delete("/users/1?role=admin")
     assert response.status_code == 204
