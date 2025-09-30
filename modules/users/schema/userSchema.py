@@ -3,7 +3,7 @@ from typing import Optional
 from pydantic import BaseModel, EmailStr, Field, field_validator, ConfigDict
 import re
 
-# ----- Base schema -----
+# Base schema 
 class UserBase(BaseModel):
     username: str = Field(
         ...,
@@ -15,7 +15,7 @@ class UserBase(BaseModel):
     email: EmailStr
     role: str = Field(..., pattern="^(admin|staff)$")
 
-# ----- Schema untuk create user -----
+#Untuk create user
 class UserCreate(UserBase):
     password: str = Field(..., min_length=8, max_length=20)
 
@@ -34,7 +34,7 @@ class UserCreate(UserBase):
             raise ValueError("Password can only contain letters, numbers, ! and @")
         return v
 
-# ----- Schema untuk update user -----
+#Untuk create User
 class UserUpdate(BaseModel):
     username: Optional[str] = Field(
         None, min_length=6, max_length=15, pattern="^[a-z0-9]+$"
@@ -60,10 +60,10 @@ class UserUpdate(BaseModel):
             raise ValueError("Password can only contain letters, numbers, ! and @")
         return v
 
-# ----- Schema untuk response -----
+# Untuk response
 class UserResponse(UserBase):
     id: int
     created_at: datetime
     updated_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)  # ganti class Config di Pydantic v1
+    model_config = ConfigDict(from_attributes=True) 
